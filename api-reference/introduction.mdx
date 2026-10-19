@@ -1,33 +1,59 @@
 ---
-title: 'Introduction'
-description: 'Example section for showcasing API endpoints'
+title: "Einführung"
+description: "Überblick über die Domainbunker REST-API: Basis-URL, Datenformat, Paginierung und Umfang der API-Referenz."
 ---
 
-<Note>
-  If you're not looking to build API reference documentation, you can delete
-  this section by removing the api-reference folder.
-</Note>
+Die Domainbunker API ist eine REST-API im JSON-Format. Alles, was du im Kundenbereich erledigen kannst, lässt sich auch per API automatisieren: Domains suchen, registrieren und verwalten, DNS-Zonen pflegen, Handles anlegen sowie Rechnungen und Support-Tickets abrufen.
 
-## Welcome
+Diese Referenz wird automatisch aus der laufenden API erzeugt und enthält ausschließlich die Endpoints der Kunden-API.
 
-There are two ways to build API documentation: [OpenAPI](https://mintlify.com/docs/api-playground/openapi/setup) and [MDX components](https://mintlify.com/docs/api-playground/mdx/configuration). For the starter kit, we are using the following OpenAPI specification.
+## Basis-URL
 
-<Card
-  title="Plant Store Endpoints"
-  icon="leaf"
-  href="https://github.com/mintlify/starter/blob/main/api-reference/openapi.json"
->
-  View the OpenAPI specification file
-</Card>
-
-## Authentication
-
-All API endpoints are authenticated using Bearer tokens and picked up from the specification file.
-
-```json
-"security": [
-  {
-    "bearerAuth": []
-  }
-]
+```text
+https://api.domainbunker.de
 ```
+
+Alle Pfade in dieser Referenz sind relativ zur Basis-URL, zum Beispiel `GET https://api.domainbunker.de/domains`.
+
+## Datenformat
+
+- Anfragen und Antworten sind JSON (`Content-Type: application/json`).
+- Für `PATCH`-Anfragen wird `Content-Type: application/merge-patch+json` erwartet.
+- Zeitstempel sind ISO-8601-Strings in UTC, zum Beispiel `2026-01-31T12:00:00+00:00`.
+- IDs sind UUIDs, sofern nicht anders angegeben.
+
+## Paginierung
+
+Listen-Endpoints (zum Beispiel `GET /domains`) liefern 30 Einträge pro Seite. Mit dem Query-Parameter `page` blätterst du weiter:
+
+```bash
+curl "https://api.domainbunker.de/domains?page=2" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+## Bereiche der API
+
+<CardGroup cols={2}>
+  <Card title="Authentifizierung" icon="key" href="/api-reference/authentication">
+    Login per JWT oder persönlicher API-Token.
+  </Card>
+  <Card title="Fehlerbehandlung" icon="triangle-exclamation" href="/api-reference/errors">
+    HTTP-Statuscodes und das Format von Validierungsfehlern.
+  </Card>
+  <Card title="Domains" icon="globe" href="/api-reference/domains">
+    Verfügbarkeit prüfen, bestellen, Nameserver, Handles, Transfer und Kündigung.
+  </Card>
+  <Card title="DNS-Zonen" icon="network-wired" href="/api-reference/dns-zonen">
+    Zonen und Records verwalten, DNSSEC aktivieren.
+  </Card>
+  <Card title="Handles" icon="address-card" href="/api-reference/handles-kontakte">
+    Inhaber- und Kontaktdaten für Domains verwalten.
+  </Card>
+  <Card title="Weiterleitungen" icon="arrow-right" href="/api-reference/weiterleitungen">
+    HTTP-Weiterleitungen für deine Domains einrichten.
+  </Card>
+</CardGroup>
+
+## API ausprobieren
+
+Jede Endpoint-Seite enthält einen Playground. Hinterlege dort deinen Bearer-Token oder API-Token, dann kannst du Anfragen direkt gegen die API absetzen. Beachte, dass kostenpflichtige Aktionen wie Domain-Bestellungen echte Aufträge auslösen.
